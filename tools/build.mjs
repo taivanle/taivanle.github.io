@@ -127,11 +127,8 @@ function page(
         "@type": "Person",
         name: "Owen Le",
         url: canonical,
-        jobTitle: [
-          "Forward Deployed Engineer",
-          "Applied AI Engineer",
-          "Member of Technical Staff",
-        ],
+        jobTitle: "Founding Applied AI Engineer",
+        worksFor: { "@type": "Organization", name: "Marrow" },
         sameAs: [
           "https://github.com/taivanle",
           "https://www.linkedin.com/in/owen-le/",
@@ -304,8 +301,8 @@ const home = (await readFile(path.join(root, "site/index.html"), "utf8"))
   .replace("{{notes}}", noteLinks);
 await emit(
   "index.html",
-  "Owen Le — Forward Deployed Engineer / Applied AI Engineer / Member of Technical Staff",
-  "Applied AI, evaluation, and enterprise engineering. Selected work by London-based engineer Owen Le, previously Aptura and IBM.",
+  "Owen Le — Founding Applied AI Engineer at Marrow",
+  "Owen Le is a Founding Applied AI Engineer at Marrow in London. Explore his work on AI agents, model evaluation and enterprise software, including projects at Aptura and IBM.",
   home,
   { home: true },
 );
@@ -380,7 +377,7 @@ await emit(
 );
 await writeFile(
   path.join(docs, "sitemap.xml"),
-  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${outputs.map((file) => `<url><loc>https://taivanle.github.io/${file === "index.html" ? "" : file}</loc><lastmod>2026-10-08</lastmod></url>`).join("")}</urlset>\n`,
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${outputs.map((file) => `<url><loc>https://taivanle.github.io/${file === "index.html" ? "" : file}</loc><lastmod>${file === "index.html" ? "2026-12-17" : "2026-10-08"}</lastmod></url>`).join("")}</urlset>\n`,
 );
 await writeFile(
   path.join(docs, "robots.txt"),
